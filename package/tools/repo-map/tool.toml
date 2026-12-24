@@ -1,0 +1,14 @@
+name = "repo_map"
+description = "Map project directories, manifests, file counts and declaration locations."
+builder = "python"
+sources = ["map.py"]
+permissions = ["workspace.read"]
+
+[input_schema]
+type = "object"
+required = []
+additionalProperties = false
+
+[input_schema.properties.path]
+type = "string"
+description = "Directory in /workspace. Defaults to its root."

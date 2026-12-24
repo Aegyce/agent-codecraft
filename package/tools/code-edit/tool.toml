@@ -1,0 +1,35 @@
+name = "code_edit"
+description = "Preview or apply an atomic UTF-8 file creation or a unique replacement."
+builder = "python"
+sources = ["edit.py"]
+permissions = ["workspace.write"]
+
+[input_schema]
+type = "object"
+required = ["op", "path"]
+additionalProperties = false
+
+[input_schema.properties.path]
+type = "string"
+description = "Workspace file with an existing parent directory."
+
+[input_schema.properties.op]
+type = "string"
+enum = ["replace", "create"]
+description = "Operation to perform."
+
+[input_schema.properties.content]
+type = "string"
+description = "Complete UTF-8 text for create."
+
+[input_schema.properties.old]
+type = "string"
+description = "Exact unique text to replace."
+
+[input_schema.properties.new]
+type = "string"
+description = "Replacement text."
+
+[input_schema.properties.dry_run]
+type = "boolean"
+description = "Only return the diff."

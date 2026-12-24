@@ -1,0 +1,23 @@
+name = "test_runner"
+description = "Run the selected local project test suite and report its exit status."
+builder = "python"
+sources = ["run_tests.py"]
+permissions = ["system.exec"]
+
+[input_schema]
+type = "object"
+required = []
+additionalProperties = false
+
+[input_schema.properties.path]
+type = "string"
+description = "Workspace project directory."
+
+[input_schema.properties.runner]
+type = "string"
+enum = ["auto", "cargo", "pytest", "unittest", "npm"]
+description = "Test suite to run."
+
+[input_schema.properties.timeout]
+type = "integer"
+description = "Timeout in seconds, from 1 to 120."

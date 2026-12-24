@@ -1,0 +1,31 @@
+schema_version = "aegyce-agent/1"
+agent_id = "codecraft"
+version = "1.0"
+display_name = "CodeCraft"
+summary = "Develop and review software in the assigned workspace, from repository mapping to targeted edits and tests."
+icon = "assets/icon.svg"
+kind = "domain"
+knowledge = "knowledge/index.toml"
+memory = "memory/schema.toml"
+skills = ["repo-analysis", "feature-implementation", "test-and-debug", "code-review-refactor"]
+
+[source]
+namespace = "aegyce"
+name = "codecraft"
+architecture = "aegyce-agent-v1"
+
+[routing]
+domains = ["software-engineering", "repository-analysis", "软件工程", "仓库分析"]
+intents = ["repo-analysis", "feature-implementation", "test-and-debug", "code-review-refactor", "功能实现", "测试调试", "代码审查与重构"]
+keywords = ["source code", "repository", "implement feature", "test failure", "review", "refactor", "源码", "仓库", "实现功能", "测试失败", "代码审查", "重构"]
+scope = ["workspace-coding", "project-tests"]
+excludes = ["system-administration", "remote-deployment"]
+
+[rules]
+entry = "rules/AGENT.md"
+
+[runtime.python]
+version = "3.12"
+
+[permissions]
+capabilities = ["knowledge.read", "memory.read", "memory.write", "workspace.read", "workspace.write", "workspace.python", "system.exec", "web.search", "web.fetch"]

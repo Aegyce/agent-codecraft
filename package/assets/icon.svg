@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Code brackets">
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="#243849"/>
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M21 22 11 32l10 10m22-20 10 10-10 10" stroke="#eef6f4" stroke-width="5"/>
+    <path d="m36 19-8 26" stroke="#82dfb7" stroke-width="4"/>
+  </g>
+</svg>

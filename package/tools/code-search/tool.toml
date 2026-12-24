@@ -1,0 +1,34 @@
+name = "code_search"
+description = "Search UTF-8 source lines by literal text or regular expression."
+builder = "python"
+sources = ["search.py"]
+permissions = ["workspace.read"]
+
+[input_schema]
+type = "object"
+required = ["pattern"]
+additionalProperties = false
+
+[input_schema.properties.path]
+type = "string"
+description = "Workspace directory or file."
+
+[input_schema.properties.pattern]
+type = "string"
+description = "Search text or expression."
+
+[input_schema.properties.glob]
+type = "string"
+description = "Filename or relative-path glob."
+
+[input_schema.properties.regex]
+type = "boolean"
+description = "Interpret the pattern as a regular expression."
+
+[input_schema.properties.context]
+type = "integer"
+description = "Adjacent lines per side, from 0 to 4."
+
+[input_schema.properties.limit]
+type = "integer"
+description = "Maximum matches, from 1 to 200."

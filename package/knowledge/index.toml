@@ -1,0 +1,6 @@
+[[entries]]
+id = "engineering-standards"
+path = "knowledge/engineering-standards.md"
+title = "Workspace engineering practices"
+summary = "How to trace callers, make targeted changes and verify repository behavior."
+tags = ["engineering", "testing", "review"]
